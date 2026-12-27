@@ -1,3 +1,5 @@
+# Part of globally unique Azure names, so change it: lowercase letters and digits,
+# at most 9 characters. The hub resource group and state storage names follow it.
 project  = "k8s21551"
 username = "webadmin"
 
@@ -5,9 +7,6 @@ username = "webadmin"
 hub_location       = "eastus2"
 hub_location_short = "eus2"
 hub_env            = "hub"
-hub_rgname         = "rg-k8s21551-hub-eus2"
-tf_staccount       = "stk8s21551hubeus2"
-tf_container       = "tfstate-k8s21551"
 
 # AKS Version
 kubernetes_version = "1.34.2"

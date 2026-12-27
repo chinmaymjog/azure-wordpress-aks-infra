@@ -34,3 +34,12 @@ resource "azurerm_role_assignment" "acr-role" {
     ]
   }
 }
+
+# Lets the cluster attach the static inbound public IP (in this resource group,
+# not the node resource group) to the ingress controller's load balancer.
+resource "azurerm_role_assignment" "network-role" {
+  principal_id                     = azurerm_user_assigned_identity.identity.principal_id
+  role_definition_name             = "Network Contributor"
+  scope                            = azurerm_resource_group.rg_aks.id
+  skip_service_principal_aad_check = true
+}

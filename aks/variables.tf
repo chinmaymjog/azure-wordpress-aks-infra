@@ -78,10 +78,6 @@ variable "acrname" {
   description = "Azure container registry name"
 }
 
-variable "hub_rgname" {
-  description = "Resource group for Azure container registry"
-}
-
 variable "log_id" {
   description = "Log analytic workspace id"
 }
@@ -107,15 +103,5 @@ variable "hub_location_short" {
 
 variable "hub_env" {
   description = "Hub environment"
-  default     = ""
-}
-
-variable "tf_staccount" {
-  description = "Storage account for hub remote state"
-  default     = ""
-}
-
-variable "tf_container" {
-  description = "Container for hub remote state"
   default     = ""
 }

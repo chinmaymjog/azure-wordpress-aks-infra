@@ -90,8 +90,14 @@ export ARM_SUBSCRIPTION_ID="<subscription-id>"
 ```
 
 ### 3. Customize
-Edit **`global.auto.tfvars`**: set `project` to a short unique string (used
-in every resource name) and `hub_location` to your region.
+- **`global.auto.tfvars`**: set `project` to your own string of lowercase
+  letters and digits, at most 9 characters. It is part of every resource name,
+  some of which must be unique across Azure. For another region, set
+  `hub_location` here and `location` in the `aks/` and `database/` `.tfvars`
+  files. The `eus2` in names and file names is only a label; leave it.
+- **`authorized_ip_range`**: replace the placeholder `203.0.113.10` with your
+  public IP (`curl -s https://api.ipify.org`) in all three component `.tfvars`
+  files. Otherwise Key Vault, the registry, storage and the cluster API refuse you.
 
 ### 4. Deploy
 In order - Hub first, then Database and AKS (either order between those two):
@@ -105,9 +111,11 @@ Each step calls `terraform plan` first when you omit `apply` (just run
 
 ### 5. Verify
 ```bash
-az aks get-credentials --resource-group rg-aks-<project>-main-eus2 --name aks-<project>-main-eus2
+az aks get-credentials --resource-group rg-aks-<project>-main-eus2 --name aks-<project>-main-eus2 --admin
 kubectl get nodes
 ```
+`--admin` uses the cluster's local admin credential. For shared clusters, grant
+yourself an `Azure Kubernetes Service RBAC` role instead and drop the flag.
 
 ---
 
@@ -132,8 +140,8 @@ work. Two ways to grow from here, both documented in more depth on the
 ## 🚀 Next Steps: The Application Layer
 
 Infrastructure is only the foundation. The application - container images,
-Helm chart, and how to deploy it onto the cluster this repo provisions -
-lives in the companion
+Helm chart, the ingress controller, and how to deploy it all onto the cluster
+this repo provisions - lives in the companion
 [azure-wordpress-aks](https://github.com/chinmaymjog/azure-wordpress-aks) repo.
 
 ---

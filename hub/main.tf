@@ -1,6 +1,6 @@
 module "hub" {
   source                   = "../modules/hub"
-  rgname                   = var.hub_rgname
+  rgname                   = "rg-${var.project}-hub-${var.hub_location_short}"
   location                 = var.hub_location
   env                      = var.hub_env
   location_short           = var.hub_location_short

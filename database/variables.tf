@@ -36,10 +36,6 @@ variable "storage_replication_type" {
   default     = "LRS"
 }
 
-variable "hub_rgname" {
-  description = "Resource group for Azure container registry"
-}
-
 # Global variables passed from global.auto.tfvars
 variable "hub_location_short" {
   description = "Hub location short name"
@@ -51,15 +47,6 @@ variable "hub_env" {
   default     = ""
 }
 
-variable "tf_staccount" {
-  description = "Storage account for hub remote state"
-  default     = ""
-}
-
-variable "tf_container" {
-  description = "Container for hub remote state"
-  default     = ""
-}
 variable "authorized_ip_range" {
   description = "Public IPs allowed to reach the WordPress storage account (scripts, uploads)"
   type        = list(string)

@@ -29,6 +29,17 @@ Flexible Server). See the diagram in `README.md`.
 
 ## Key Decisions
 
+- **Decision:** The hub resource group and state storage names are derived from
+  `project` and `hub_location_short`, matching what `deploy.sh` creates.
+  **Why:** They were written out in `global.auto.tfvars` and broke the `db` and
+  `aks` steps as soon as `project` changed.
+  **Revisit if:** You need state stored somewhere `deploy.sh` doesn't create.
+- **Decision:** The AKS identity has `Network Contributor` on the AKS resource
+  group.
+  **Why:** The ingress controller's load balancer uses the static public IP kept
+  there.
+  **Revisit if:** The IP moves to the node resource group.
+
 - **Decision:** Single environment on this branch, no CI/CD pipeline.
   **Why:** The fastest path from clone to a working cluster for someone
   trying this out - no Azure AD app registration, no GitHub secrets, no

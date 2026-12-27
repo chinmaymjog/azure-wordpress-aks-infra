@@ -16,10 +16,6 @@ variable "hub_env" {
   description = "Environment"
 }
 
-variable "hub_rgname" {
-  description = "Resource Group Name"
-}
-
 variable "vnet_ip_block" {
   description = "IP block for VNET"
 }

@@ -24,8 +24,7 @@ record of - this is a working list, not an audit log.
       plaintext-admin-kubeconfig dump, a local-file SSH key dependency
       that broke CI) (2026-09-15)
 - [x] Simplified `main` to a single environment with no CI/CD
-      requirement - `advanced` branch keeps the full dev/lab/preprod/prod
-      + OIDC CI/CD setup (2026-09-15)
+      requirement (2026-09-15)
 - [x] Rotated the Azure Storage account key and Docker Hub password found
       in the old (pre-consolidation) `charts` repo history (2026-09-15)
 - [x] Added VNet peering between the Hub and AKS VNets and a private

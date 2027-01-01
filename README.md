@@ -39,11 +39,6 @@ graph TD
     AKS --> DB
 ```
 
-Want multiple environments (dev/staging/prod) instead of one? Check out the
-[`advanced` branch](https://github.com/chinmaymjog/azure-wordpress-aks-infra/tree/advanced)
-- the same platform with dev/lab/preprod/prod Terraform workspaces and a
-GitHub Actions CI/CD pipeline on top.
-
 ---
 
 ## 🛠️ Project Structure
@@ -121,19 +116,13 @@ yourself an `Azure Kubernetes Service RBAC` role instead and drop the flag.
 
 ## 📈 Scaling Beyond a Single Environment
 
-This branch is deliberately a single environment (`main.tfvars` for both
+This repo is deliberately a single environment (`main.tfvars` for both
 `aks/` and `database/`) with cost-optimized defaults (`Standard_B2ms`
 nodes, `B_Standard_B1ms` database) - the fastest path to seeing it actually
-work. Two ways to grow from here, both documented in more depth on the
-[`advanced` branch](https://github.com/chinmaymjog/azure-wordpress-aks-infra/tree/advanced):
-
-- **Bigger single environment**: edit `aks/aks-main-eus2-terraform.tfvars`
-  and `database/database-main-terraform.tfvars` directly - bump
-  `node_vmsize`/`agent_count`/`dbsku` and re-run `./deploy.sh aks apply` /
-  `./deploy.sh db apply`.
-- **Multiple environments + CI/CD**: `advanced` keeps the
-  dev/lab/preprod/prod split and a GitHub Actions pipeline authenticated
-  via OIDC (no stored client secret) for automated `plan`/`apply`.
+work. To grow it, edit `aks/aks-main-eus2-terraform.tfvars` and
+`database/database-main-terraform.tfvars` directly: bump
+`node_vmsize`/`agent_count`/`dbsku` and re-run `./deploy.sh aks apply` /
+`./deploy.sh db apply`.
 
 ---
 

@@ -18,10 +18,8 @@ containerized workload.
 
 ## Non-Goals
 
-- Multi-environment support on this branch - see the `advanced` branch
-  for dev/lab/preprod/prod.
-- Automated CI/CD deploys on this branch - see `advanced` for the
-  OIDC-based GitHub Actions pipeline.
+- Multi-environment support.
+- Automated CI/CD deploys.
 
 ## Success Criteria
 

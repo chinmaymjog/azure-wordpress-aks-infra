@@ -40,12 +40,11 @@ Flexible Server). See the diagram in `README.md`.
   there.
   **Revisit if:** The IP moves to the node resource group.
 
-- **Decision:** Single environment on this branch, no CI/CD pipeline.
+- **Decision:** Single environment, no CI/CD pipeline.
   **Why:** The fastest path from clone to a working cluster for someone
   trying this out - no Azure AD app registration, no GitHub secrets, no
   deciding which of four environments to deploy first.
-  **Revisit if:** You need staged environments or automated deploys -
-  the `advanced` branch has both.
+  **Revisit if:** You need staged environments or automated deploys.
 - **Decision:** AKS pulls images via its kubelet identity's `AcrPull`
   role, not ACR admin credentials.
   **Why:** No static registry password to rotate or leak.
